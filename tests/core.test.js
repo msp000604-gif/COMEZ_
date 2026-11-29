@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {parseTag,usablePass} from '../core.js';
+test('Only UUID tag identifiers, full tag URL accepted',()=>{const id='00000000-0000-4000-8000-000000000001';assert.equal(parseTag(id),id);assert.equal(parseTag('https://example.org/COMEZ/?tag='+id),id);assert.throws(()=>parseTag('javascript:alert(1)'));});
+test('No usable balance after expiry or at zero',()=>{assert.equal(usablePass({remaining:6,expires_at:'2026-12-01'},Date.parse('2026-11-30')),true);assert.equal(usablePass({remaining:0,expires_at:'2026-12-01'},Date.parse('2026-11-30')),false);assert.equal(usablePass({remaining:6,expires_at:'2026-12-01'},Date.parse('2026-12-01')),false);});
