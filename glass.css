@@ -105,3 +105,28 @@
 footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin-top:12px}
 footer nav a{color:inherit;text-underline-offset:.2em;padding:8px}
 @media(max-width:480px){.name-pair{grid-template-columns:1fr;gap:0}}
+
+/* One continuous background behind header, cards and footer. */
+html{min-height:100%}
+body{min-height:100vh;min-height:100svh;display:flow-root;
+ background-image:radial-gradient(ellipse 32rem 28rem at 88% 0%,#f44b2429,transparent 90%),
+ radial-gradient(ellipse 36rem 32rem at 8% 26rem,#dfcaba80,transparent 94%)}
+#app{background:none}
+#app,header,footer{box-sizing:border-box}
+.hero>*,.grid>*,.admin-grid>*,.row>*{min-width:0}
+.hero img{display:block;max-width:100%;height:auto;object-fit:contain;object-position:center;margin-inline:auto}
+#app .notice,#app #status:not(:empty){box-sizing:border-box;max-width:100%;width:100%;margin:1rem 0;padding:.85rem 1rem;overflow-wrap:anywhere;line-height:1.45;font-size:1rem}
+#app #status:empty{display:none}
+#app .notice>:first-child{margin-top:0}
+#app .notice>:last-child{margin-bottom:0}
+#app .card>#status:first-child:not(:empty){margin-top:0}
+#app .notice button{max-width:100%;white-space:normal}
+#app .stamp-label{margin:1.25rem 0 .45rem}
+#app .stamps{display:grid;grid-template-columns:repeat(6,minmax(0,34px));gap:clamp(3px,1vw,8px);margin:0 0 1rem}
+#app .stamp{box-sizing:border-box;width:100%;height:auto;aspect-ratio:1;line-height:1}
+#app .stamp.filled{background:white;color:#913119;font-weight:700}
+#app .stamp.used{opacity:.7}
+.name-form{max-width:32rem}.name-form button{margin-top:.65rem}
+footer{flex-wrap:wrap}
+#app .notice.success{color:#254c2b;background-color:#e7f1e5}
+@media(max-width:600px){header .brand-logo{max-width:60vw}footer nav{width:100%}}
