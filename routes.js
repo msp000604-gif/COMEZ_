@@ -10,7 +10,7 @@ const locations = [
  ['Albert Heijn','Karel Oomsstraat','Albert Heijn Karel Oomsstraat 47 K, Antwerpen',51.1924,4.4095]
 ];
 export const partnerLogos = `<div class="partner-lockup"><img src="komida.png" alt="Komida"><span aria-hidden="true">×</span><img src="albert-heijn.svg" alt="Albert Heijn"></div>`;
-export const routeCard = `<section class="card route-card">${partnerLogos}<h2>Vind je route in Antwerpen.</h2><p>In deze demo kies je bij Albert Heijn een kookpakket of opwarmmaaltijd. Bij Komida kies je afhalen of ter plaatse eten.</p><label>Waar wil je heen?<select name="partner"><option value="">Beide aanbieders</option><option>Komida</option><option>Albert Heijn</option></select></label><button type="button" class="secondary nearby">Zoek dichtstbijzijnde vestiging</button><p class="note result" role="status">Vergelijk de vestigingen in deze lijst op afstand in vogelvlucht, of kies er zelf een.</p><label>Vestiging<select name="destination"></select></label><a class="button directions" target="_blank" rel="noopener noreferrer">Open wandelroute</a></section>`;
+export const routeCard = `<section class="card route-card">${partnerLogos}<h2>Find your way in Antwerp</h2><p>Choose a cooking kit or ready-to-heat meal at Albert Heijn, or dine in or take away at KOMIDA.</p><label>Where would you like to go?<select name="partner"><option value="">Both providers</option><option>Komida</option><option>Albert Heijn</option></select></label><button type="button" class="secondary nearby">Find the nearest location</button><p class="note result" role="status">Compare these locations by straight-line distance or choose one below.</p><label>Location<select name="destination"></select></label><a class="button directions" target="_blank" rel="noopener noreferrer">Open walking directions</a></section>`;
 export function setupRoutes(){
  for(const card of document.querySelectorAll('.route-card')){
   const select=card.querySelector('[name=destination]'), partner=card.querySelector('[name=partner]');
@@ -28,19 +28,19 @@ export function setupRoutes(){
     });
     updateLink();
   }
-  function manual(){selection++;result.textContent='Open de wandelroute naar je gekozen vestiging.';updateLink();}
+  function manual(){selection++;result.textContent='Open walking directions to your selected location.';updateLink();}
   partner.onchange=()=>{populate();manual()};select.onchange=manual;populate();
   button.onclick=()=>{
-    if(!navigator.geolocation){result.textContent='Kies hieronder zelf een vestiging.';return;}
+    if(!navigator.geolocation){result.textContent='Choose a location below.';return;}
     const current=++selection;
-    result.textContent='Je locatie wordt bepaald…';
+    result.textContent='Finding your location…';
     navigator.geolocation.getCurrentPosition(({coords})=>{
       if(current!==selection)return;
       const distance=i=>Math.hypot((locations[i][3]-coords.latitude)*111,(locations[i][4]-coords.longitude)*111*Math.cos(coords.latitude*Math.PI/180));
       const nearest=[...select.options].sort((a,b)=>distance(a.value)-distance(b.value))[0];
       select.value=nearest.value;updateLink();
-      result.textContent='Dichtstbij in deze lijst: '+nearest.text+' (ongeveer '+distance(nearest.value).toLocaleString('nl-BE',{maximumFractionDigits:1})+' km in vogelvlucht).';
-    },()=>{if(current===selection)result.textContent='Je locatie is niet beschikbaar. Kies hieronder zelf een vestiging.'},{timeout:10000,maximumAge:60000});
+      result.textContent='Closest in this list: '+nearest.text+' (about '+distance(nearest.value).toLocaleString('en-GB',{maximumFractionDigits:1})+' km in a straight line).';
+    },()=>{if(current===selection)result.textContent='Location unavailable. Choose a location below.'},{timeout:10000,maximumAge:60000});
   };
  }
 }

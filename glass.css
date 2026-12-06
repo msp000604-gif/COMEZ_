@@ -136,3 +136,17 @@ footer{flex-wrap:wrap}
 .partner-lockup{display:inline-flex;align-items:center;justify-content:center;gap:14px;max-width:100%;padding:10px 18px;background:white;border-radius:16px;border:1px solid var(--line);color:var(--ink);font-weight:600;line-height:1}
 #app .partner-lockup img{display:block;width:auto;height:44px;max-width:100%;margin:0;object-fit:contain}
 #app .partner-lockup img:first-child{width:115px;height:auto}
+#app .partner-lockup,.partner-lockup{background:transparent;border:0;box-shadow:none;padding:0}
+.project-nav{display:flex;gap:.7rem 1.3rem;flex-wrap:wrap;font-size:.95rem}
+.project-nav a,.project-read>a,.project-intro a{color:inherit;text-underline-offset:.25em}
+.project-nav [aria-current]{font-weight:700}
+.top{flex-wrap:wrap;gap:1rem}
+.project-intro{margin:3rem 0 1rem}
+.project-read{max-width:820px}.project-read h1{font-size:clamp(2rem,6vw,4rem);max-width:20ch}
+.project-read section{margin:3rem 0}.project-read li{margin:.75rem 0}
+.dimensions{display:grid;grid-template-columns:minmax(8rem,1fr) 2fr;gap:.8rem 1rem}.dimensions dt{font-weight:700}.dimensions dd{margin:0}
+.project-read blockquote{margin:1.75rem 0;padding-left:1rem;border-left:3px solid var(--orange);font-weight:700}
+.archetype-art{width:min(100%,360px);height:auto}.project-read~footer .project-nav{justify-content:center}
+@media(max-width:540px){.dimensions{display:block}.dimensions dt{margin-top:1rem}.project-nav{font-size:.875rem}}
+
+.charm-art{width:min(100%,510px);height:auto;display:block}

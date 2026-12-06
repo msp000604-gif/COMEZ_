@@ -2,20 +2,20 @@ import {esc} from './shared.js';
 import {uuid} from './core.js';
 
 const campuses = {
-  'Universiteit Antwerpen': ['Stadscampus', 'Campus Groenenborger', 'Campus Middelheim', 'Campus Drie Eiken'],
+  'University Antwerpen': ['Stadscampus', 'Campus Groenenborger', 'Campus Middelheim', 'Campus Drie Eiken'],
   'KU Leuven': ['Campus Carolus Antwerpen', 'Campus Sint-Andries Antwerpen']
 };
 const option = value => '<option>'+esc(value)+'</option>';
 
 export const identityFields = `
-<div class="name-pair"><label>Naam<input name="surname" autocomplete="family-name" maxlength="70" required></label>
-<label>Voornaam<input name="first" autocomplete="given-name" maxlength="60" required></label></div>
-<label>Studentennummer<input name="student" placeholder="Bijv. s0220457" pattern="[sS][0-9]{7}" maxlength="8" autocapitalize="none" required></label>
-<label>Universiteit<select name="university" required><option value="">Kies je universiteit</option>${Object.keys(campuses).map(option).join('')}<option value="other">Andere instelling</option></select></label>
-<label hidden>Welke instelling?<input name="otherUniversity" maxlength="70" disabled required></label>
-<label>Campus<select name="campus" required disabled><option value="">Kies eerst je universiteit</option></select></label>
-<label hidden>Welke campus?<input name="otherCampus" maxlength="70" disabled required></label>`;
-export const consent = `<label class="inline"><input name="consent" type="checkbox" required><span>Ik neem vrijwillig deel aan dit prototype en geef toestemming om mijn registratie en antwoorden voor dit onderzoek te verwerken. Er vindt geen echte betaling plaats. <strong>* (verplicht)</strong></span></label>`;
+<div class="name-pair"><label>Last name<input name="surname" autocomplete="family-name" maxlength="70" required></label>
+<label>First name<input name="first" autocomplete="given-name" maxlength="60" required></label></div>
+<label>Student number<input name="student" placeholder="e.g. s0220457" pattern="[sS][0-9]{7}" maxlength="8" autocapitalize="none" required></label>
+<label>University<select name="university" required><option value="">Choose your university</option>${Object.keys(campuses).map(option).join('')}<option value="other">Other institution</option></select></label>
+<label hidden>Which institution?<input name="otherUniversity" maxlength="70" disabled required></label>
+<label>Campus<select name="campus" required disabled><option value="">Choose your university first</option></select></label>
+<label hidden>Which campus?<input name="otherCampus" maxlength="70" disabled required></label>`;
+export const consent = `<label class="inline"><input name="consent" type="checkbox" required><span>I voluntarily agree to take part in this prototype and consent to my registration details and answers being processed for this study. No real payment is taken. <strong>* (required)</strong></span></label>`;
 
 export function setupFields(form) {
   const {university,campus,otherCampus,otherUniversity} = form.elements;
@@ -27,8 +27,8 @@ export function setupFields(form) {
   university.onchange = () => {
     show(otherUniversity, university.value === 'other');
     campus.disabled = !university.value;
-    campus.innerHTML = '<option value="">Kies je campus</option>' +
-      (campuses[university.value] || []).map(option).join('') + '<option value="other">Andere campus</option>';
+    campus.innerHTML = '<option value="">Choose your campus</option>' +
+      (campuses[university.value] || []).map(option).join('') + '<option value="other">Other campus</option>';
     if (university.value === 'other') campus.value = 'other';
     show(otherCampus, campus.value === 'other');
   };
@@ -39,9 +39,9 @@ export function readRegistration(f, tag) {
   const first = f.first.trim(), last = f.surname.trim();
   const university = (f.otherUniversity ?? f.university).trim();
   const campus = (f.otherCampus ?? f.campus).trim();
-  if (!first || !last || !university || !campus || !f.consent) throw new Error('Vul je gegevens in en bevestig je deelname.');
-  if (!uuid(tag)) throw new Error('Scan een geldige COMEZ-tag.');
-  if ((first+' '+last).length > 100) throw new Error('Gebruik samen maximaal 100 tekens voor je voornaam en naam.');
+  if (!first || !last || !university || !campus || !f.consent) throw new Error('Enter your details and confirm your consent.');
+  if (!uuid(tag)) throw new Error('Tap a valid COMEZ charm.');
+  if ((first+' '+last).length > 100) throw new Error('Use up to 100 characters for your first and last names combined.');
   return {first_name:first,last_name:last,full_name:first+' '+last,student_number:f.student.toLowerCase(),university,campus_name:campus,campus:university+' · '+campus,registration_tag:tag,study_consent:true};
 }
 
