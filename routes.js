@@ -9,7 +9,7 @@ const locations = [
  ['Albert Heijn','Hessenplein','Albert Heijn Hessenplein 25, Antwerpen',51.2265,4.4113],
  ['Albert Heijn','Karel Oomsstraat','Albert Heijn Karel Oomsstraat 47 K, Antwerpen',51.1924,4.4095]
 ];
-export const partnerLogos = `<div class="partner-lockup"><img src="komida.png" alt="Komida"><span aria-hidden="true">×</span><img src="albert-heijn.svg" alt="Albert Heijn"></div>`;
+export const partnerLogos = `<div class="partner-lockup"><img src="komida-transparent.png" width="260" height="80" alt="Komida"><span aria-hidden="true">×</span><img src="albert-heijn.svg" alt="Albert Heijn"></div>`;
 export const routeCard = `<section class="card route-card">${partnerLogos}<h2>Find your way in Antwerp</h2><p>Choose a cooking kit or ready-to-heat meal at Albert Heijn, or dine in or take away at KOMIDA.</p><label>Where would you like to go?<select name="partner"><option value="">Both providers</option><option>Komida</option><option>Albert Heijn</option></select></label><button type="button" class="secondary nearby">Find the nearest location</button><p class="note result" role="status">Compare these locations by straight-line distance or choose one below.</p><label>Location<select name="destination"></select></label><a class="button directions" target="_blank" rel="noopener noreferrer">Open walking directions</a></section>`;
 export function setupRoutes(){
  for(const card of document.querySelectorAll('.route-card')){
