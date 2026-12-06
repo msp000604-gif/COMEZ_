@@ -130,3 +130,6 @@ body{min-height:100vh;min-height:100svh;display:flow-root;
 footer{flex-wrap:wrap}
 #app .notice.success{color:#254c2b;background-color:#e7f1e5}
 @media(max-width:600px){header .brand-logo{max-width:60vw}footer nav{width:100%}}
+.route-card select{margin-block:5px 12px}.route-card .directions{margin-top:8px}.route-card .result{min-height:1.5em}
+.hero details{margin-top:1rem}summary{cursor:pointer}
+.slider-feedback{display:block;margin-top:.5rem}.card:has(input[data-seen=yes])>.slider-feedback{color:#285434}.card:has(input[aria-invalid=true])>.slider-feedback{font-weight:700;color:#982e18}
