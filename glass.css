@@ -216,10 +216,10 @@ footer{flex-wrap:wrap}
   .project-header .menu-toggle {
     width: 44px;
     padding: 0;
-    border: 1px solid #dcbca8;
-    background: #762f2080;
-    color: #28170f;
-    box-shadow: inset 0 1px 1px #fff8, 0 3px 8px #4b271e26;
+    border: 1px solid #fff9;
+    background: linear-gradient(155deg, #fff9, #edbca364);
+    color: var(--ink);
+    box-shadow: inset 0 1px 1px #fffc, 0 0 0 1px #b2795a34, 0 3px 8px #4b271e26;
   }
   .menu-icon,
   .menu-icon::before,
@@ -248,29 +248,28 @@ footer{flex-wrap:wrap}
     width: min(230px, calc(100% - 32px));
     flex-direction: column;
     padding: 10px;
-    border: 1px solid #ead3c685;
+    border: 1px solid #fff9;
     border-radius: 18px;
-    background: #4b3329;
-    box-shadow: inset 0 1px 0 #fff6, inset 0 -1px 0 #0004, 0 10px 24px #4b271e55;
+    background: #f7e5d8;
+    box-shadow: inset 0 1px 1px #fffc, inset 0 -1px 0 #ac755a33,
+                0 0 0 1px #b2795a34, 0 10px 24px #4b271e28;
   }
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     .menu-toggle:not([hidden]) + .project-nav {
-      background: linear-gradient(145deg, #503124bc, #2d211bd6);
+      background: linear-gradient(145deg, #fff7eb82, #f8d9c696);
       -webkit-backdrop-filter: blur(16px) saturate(135%);
       backdrop-filter: blur(16px) saturate(135%);
     }
   }
   .project-header .project-nav a.button {
-    background: #ffffff10;
-    border-color: #ffffff30;
-    color: #fff8ed;
-  }
-  .project-header .project-nav a.button:is(:hover, [aria-current="page"]) {
-    background: #fff8ed;
-    border-color: #fff8ed;
+    background: #fff9f044;
+    border-color: #a76e5140;
     color: var(--ink);
   }
-  .project-header .project-nav a.button:focus-visible { outline-color: #fff8ed; }
+  .project-header .project-nav a.button:is(:hover, [aria-current="page"]) {
+    background: #fff4e8c9;
+    border-color: #fff8ed;
+  }
   .menu-toggle[aria-expanded="false"]:not([hidden]) + .project-nav,
   .project-read ~ footer .project-nav {
     display: none;
@@ -281,12 +280,13 @@ footer{flex-wrap:wrap}
 .landing-hero {
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(12px, 2.5vw, 26px);
-  text-align: center;
+  text-align: left;
 }
 .landing-hero .hero-heading h1 {
-  margin: 12px auto 0;
+  margin: 12px 0 0;
   max-width: 20ch;
-  font-size: clamp(1.95rem, 5.8vw, 4.25rem);
+  font-size: clamp(2.25rem, 7.8vw, 5.5rem);
+  line-height: 1.02;
 }
 .landing-hero > .hero-archetypes {
   grid-row: auto;
@@ -295,7 +295,6 @@ footer{flex-wrap:wrap}
 }
 .landing-hero .hero-content {
   width: min(100%, 640px);
-  margin-inline: auto;
 }
 .landing-hero .hero-content p { max-width: none; }
 .hero-intro { text-align: left; }
@@ -310,8 +309,17 @@ footer{flex-wrap:wrap}
 .hero-intro .project-descriptor { font-weight: 700; }
 .hero-intro p:last-child { margin-bottom: 0; }
 .landing-header + #app { margin-top: clamp(12px, 2vw, 26px); }
+.landing-header ~ footer {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  text-align: left;
+}
+.landing-header ~ footer nav { justify-content: flex-start; }
+.landing-header ~ footer nav a:first-child { padding-inline-start: 0; }
 
 @media (max-width: 700px) {
+  .landing-header ~ footer { padding-inline: 18px; }
   .landing-hero > .hero-archetypes {
     width: min(100%, 290px);
     height: clamp(135px, 28vh, 220px);
